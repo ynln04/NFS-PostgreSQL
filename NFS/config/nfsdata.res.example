@@ -1,0 +1,34 @@
+# DRBD 9, single-primary, Pacemaker-managed. No automatic split-brain recovery.
+resource nfsdata {
+    protocol C;
+    options {
+        auto-promote no;
+        quorum off;
+    }
+    net {
+        allow-two-primaries no;
+        fencing resource-and-stonith;
+        after-sb-0pri disconnect;
+        after-sb-1pri disconnect;
+        after-sb-2pri disconnect;
+    }
+    handlers {
+        fence-peer "/usr/lib/drbd/crm-fence-peer.9.sh";
+        unfence-peer "/usr/lib/drbd/crm-unfence-peer.9.sh";
+    }
+    on nfsmaster {
+        node-id 0;
+        device /dev/drbd0;
+        disk /dev/nvme0n2;
+        address 10.10.150.152:7789;
+        meta-disk internal;
+    }
+    on nfsslave {
+        node-id 1;
+        device /dev/drbd0;
+        disk /dev/nvme0n2;
+        address 10.10.150.154:7789;
+        meta-disk internal;
+    }
+    connection-mesh { hosts nfsmaster nfsslave; }
+}

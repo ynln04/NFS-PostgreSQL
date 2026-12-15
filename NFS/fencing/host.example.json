@@ -1,0 +1,9 @@
+{
+  "VmrunPath": "<VMRUN_PATH>",
+  "ExpectedIdentity": "<WIN_IDENTITY>",
+  "OwnerAndVisibilityVerified": false,
+  "Nodes": {
+    "<NODE_A>": "<VMX_NODE_A>",
+    "<NODE_B>": "<VMX_NODE_B>"
+  }
+}

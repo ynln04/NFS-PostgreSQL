@@ -1,0 +1,19 @@
+[databases]
+ha_lab = host=127.0.0.1 port=5000 dbname=ha_lab
+[pgbouncer]
+listen_addr = 127.0.0.1,192.168.150.158
+listen_port = 6432
+unix_socket_dir = /var/run/postgresql
+pidfile = /var/run/postgresql/pgbouncer.pid
+auth_type = scram-sha-256
+auth_file = /etc/pgbouncer/userlist.txt
+pool_mode = session
+max_client_conn = 100
+default_pool_size = 20
+reserve_pool_size = 0
+server_connect_timeout = 5
+server_login_retry = 2
+query_wait_timeout = 60
+stats_users = lab_app
+log_connections = 1
+log_disconnections = 1

@@ -1,0 +1,1 @@
+UUID=CHANGE_ME_LOCAL_SDB_UUID /var/lib/postgresql ext4 defaults 0 2

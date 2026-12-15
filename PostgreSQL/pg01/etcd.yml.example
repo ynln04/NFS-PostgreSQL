@@ -1,0 +1,10 @@
+name: pg01
+data-dir: /var/lib/etcd/patroni-ha
+listen-peer-urls: http://10.10.150.155:2380
+initial-advertise-peer-urls: http://10.10.150.155:2380
+listen-client-urls: http://127.0.0.1:2379,http://10.10.150.155:2379
+advertise-client-urls: http://10.10.150.155:2379
+initial-cluster: pg01=http://10.10.150.155:2380,pg02=http://10.10.150.156:2380,pg03=http://10.10.150.157:2380
+initial-cluster-token: postgres-ha-lab-01
+initial-cluster-state: new
+enable-grpc-gateway: true

@@ -1,0 +1,1 @@
+192.168.150.200:/ /mnt/nfs-ha nfs4 vers=4.1,hard,_netdev,nofail 0 0
