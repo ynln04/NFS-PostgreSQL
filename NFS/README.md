@@ -1,12 +1,23 @@
 # NFS HA
 
-[Kiến trúc, inventory và topology](kien-truc.md)
+Hồ sơ riêng của cụm NFS HA với DRBD, Pacemaker/Corosync, fencing và NFS client.
 
-- [Tổng quan](docs/02-nfs-ha.md) và [runbook triển khai](docs/02a-nfs-runbook-thuc-te.md).
-- [Cấu hình DRBD mẫu](config/nfsdata.res.example), [fstab client](config/client.fstab.example), [hướng dẫn fencing](fencing/README.txt), [kiểm tra client](scripts/client_probe.py).
-- Dùng phần **B. NFS HA** trong [checklist chung](../17-step-by-step-checklist.md); [Checklist Excel](Checklist-NFS.xlsx) nằm trong thư mục này. [Ma trận nghiệm thu](../test-matrix.csv) dùng chung.
-- NFS phục vụ file qua VIP cho client, không làm nơi lưu backup PostgreSQL trong phạm vi hiện tại.
+## Tài liệu
+
+- [Kiến trúc, inventory và topology](docs/kien-truc.md)
+- [Hướng dẫn triển khai](docs/02-nfs-ha.md)
+- [Runbook thực tế](docs/02a-nfs-runbook-thuc-te.md)
+- [Checklist Excel](docs/Checklist-NFS.xlsx)
+- [Bộ tài liệu Word](tai-lieu-word/)
+
+## Cấu hình và script
+
+- `config/`: cấu hình DRBD và fstab client.
+- `fencing/`: agent và hướng dẫn fencing.
+- `scripts/`: kiểm tra client NFS.
 
 ## Topology
 
-[SVG](topo-nfs-ha.svg) · [PNG](topo-nfs-ha.png) · [Sửa bằng Draw.io](topo-nfs-ha.drawio)
+Xem sơ đồ trong [tài liệu kiến trúc](docs/kien-truc.md).
+
+NFS phục vụ file qua VIP cho client. PGDATA, backup và WAL PostgreSQL không được lưu trên NFS trong phạm vi hiện tại.
